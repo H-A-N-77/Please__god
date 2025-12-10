@@ -1,0 +1,21 @@
+env:
+  env_id: "vec_v1"
+  max_steps: 50
+  noise_std: 0.0
+  topology_paths:
+    - "datasets/debug/topo_0.json"
+    - "datasets/debug/topo_1.json"
+    - "datasets/debug/topo_2.json"
+    - "datasets/debug/topo_3.json"
+    - "datasets/debug/topo_4.json"
+  random_topology_per_episode: true
+
+agent:
+  agent_id: "random_vec"
+  seed: 0
+
+train:
+  # random/greedy 没有训练过程，这里的 train 区块基本不会用到
+  total_episodes: 0
+  max_steps_per_episode: 50
+  log_interval: 10

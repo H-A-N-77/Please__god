@@ -1,0 +1,25 @@
+env:
+  env_id: "vec_v1"
+  max_steps: 50
+  noise_std: 0.0
+  topology_path: "datasets/debug/topo_0.json"
+
+agent:
+  agent_id: "ppo_graph"
+  seed: 0
+  lr: 0.0003
+  gamma: 0.99
+  clip_ratio: 0.2
+  update_epochs: 4
+  value_coef: 0.5
+  entropy_coef: 0.003         # 从 0.01 降低，减小后期探索噪声
+  max_grad_norm: 0.5
+  reward_scale: 5.0           # 覆盖默认 10.0，略放大 value / advantage 的梯度信号
+  ppo_rollout_steps: 512      # 从默认 2048 缩小，约 10 个 episode 更新一次
+  ppo_minibatch_size: 64      # 保持默认值即可
+
+train:
+  total_episodes: 500          # 从 200 拉长到 500，给 PPO 足够的学习时间
+  max_steps_per_episode: 50
+  log_interval: 10
+

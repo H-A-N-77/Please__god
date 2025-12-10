@@ -1,0 +1,14 @@
+env:
+  env_id: "vec_v1"
+  max_steps: 50
+  noise_std: 0.0         # not used by VecEnvV1
+  topology_path: "datasets/debug/topo_0.json"
+
+agent:
+  agent_id: "greedy_vec"
+  seed: 0
+
+train:
+  total_episodes: 100
+  max_steps_per_episode: 50
+  log_interval: 1

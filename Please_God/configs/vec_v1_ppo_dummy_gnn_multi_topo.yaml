@@ -1,0 +1,27 @@
+env:
+  env_id: "vec_v1"
+  max_steps: 50
+  noise_std: 0.0
+  topology_paths:
+    - "datasets/debug/topo_0.json"
+    - "datasets/debug/topo_1.json"
+    - "datasets/debug/topo_2.json"
+    - "datasets/debug/topo_3.json"
+    - "datasets/debug/topo_4.json"
+  random_topology_per_episode: true
+
+agent:
+  agent_id: "ppo_graph"
+  seed: 0
+  lr: 0.0003
+  gamma: 0.99
+  clip_ratio: 0.2
+  update_epochs: 4
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+
+train:
+  total_episodes: 200    # 或 300/500，根据你想训练多久
+  max_steps_per_episode: 50
+  log_interval: 10
